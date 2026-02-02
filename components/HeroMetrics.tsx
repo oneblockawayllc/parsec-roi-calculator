@@ -1,4 +1,4 @@
-// app/components/HeroMetrics.tsx
+// components/HeroMetrics.tsx
 
 'use client';
 
@@ -11,25 +11,46 @@ interface Props {
 
 export function HeroMetrics({ financials }: Props) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div className="bg-gradient-to-br from-red-600 to-red-700 rounded-xl p-6 text-white shadow-lg">
-        <p className="text-red-100 text-sm font-medium">Annual Savings</p>
-        <p className="text-3xl font-bold mt-1">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {/* Annual Savings */}
+      <div className="relative bg-gradient-to-br from-[#FDF8F8] to-[#FCF4F4] rounded-xl p-6 border border-burgundy/15 shadow-card overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-burgundy to-burgundy-light" />
+        <p className="text-xs uppercase tracking-[0.1em] text-warm-gray mb-2">
+          Annual Savings
+        </p>
+        <p className="font-serif text-3xl font-semibold text-burgundy tabular-nums">
           {formatCurrency(financials.totalAnnualSavings)}
         </p>
-      </div>
-
-      <div className="bg-gradient-to-br from-gray-700 to-gray-800 rounded-xl p-6 text-white shadow-lg">
-        <p className="text-gray-300 text-sm font-medium">Payback Period</p>
-        <p className="text-3xl font-bold mt-1">
-          {formatYears(financials.simplePayback)}
+        <p className="text-xs text-warm-gray-light mt-2">
+          vs. traditional pump-over
         </p>
       </div>
 
-      <div className="bg-gradient-to-br from-green-600 to-green-700 rounded-xl p-6 text-white shadow-lg">
-        <p className="text-green-100 text-sm font-medium">IRR</p>
-        <p className="text-3xl font-bold mt-1">
+      {/* Payback Period */}
+      <div className="relative bg-gradient-to-br from-[#F8F8F8] to-[#F4F4F4] rounded-xl p-6 border border-charcoal/10 shadow-card overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#4A4A4A] to-warm-gray" />
+        <p className="text-xs uppercase tracking-[0.1em] text-warm-gray mb-2">
+          Payback Period
+        </p>
+        <p className="font-serif text-3xl font-semibold text-charcoal tabular-nums">
+          {formatYears(financials.simplePayback)}
+        </p>
+        <p className="text-xs text-warm-gray-light mt-2">
+          simple payback
+        </p>
+      </div>
+
+      {/* IRR */}
+      <div className="relative bg-gradient-to-br from-[#F5FAF7] to-[#EDF7F0] rounded-xl p-6 border border-positive/15 shadow-card overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-positive to-[#3D7A52]" />
+        <p className="text-xs uppercase tracking-[0.1em] text-warm-gray mb-2">
+          IRR
+        </p>
+        <p className="font-serif text-3xl font-semibold text-positive tabular-nums">
           {formatPercent(financials.irr)}
+        </p>
+        <p className="text-xs text-warm-gray-light mt-2">
+          over system life
         </p>
       </div>
     </div>
