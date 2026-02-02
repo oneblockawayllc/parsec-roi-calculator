@@ -4,12 +4,17 @@
 
 import { FinancialSummary } from '@/lib/types';
 import { formatCurrency, formatYears, formatPercent } from '@/lib/formatters';
+import { useAnimatedNumber } from '@/lib/useAnimatedNumber';
 
 interface Props {
   financials: FinancialSummary;
 }
 
 export function HeroMetrics({ financials }: Props) {
+  const animatedSavings = useAnimatedNumber(financials.totalAnnualSavings);
+  const animatedPayback = useAnimatedNumber(financials.simplePayback);
+  const animatedIRR = useAnimatedNumber(financials.irr);
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {/* Annual Savings */}
@@ -19,7 +24,7 @@ export function HeroMetrics({ financials }: Props) {
           Annual Savings
         </p>
         <p className="font-serif text-3xl font-semibold text-burgundy tabular-nums">
-          {formatCurrency(financials.totalAnnualSavings)}
+          {formatCurrency(animatedSavings)}
         </p>
         <p className="text-xs text-warm-gray-light mt-2">
           vs. traditional pump-over
@@ -33,7 +38,7 @@ export function HeroMetrics({ financials }: Props) {
           Payback Period
         </p>
         <p className="font-serif text-3xl font-semibold text-charcoal tabular-nums">
-          {formatYears(financials.simplePayback)}
+          {formatYears(animatedPayback)}
         </p>
         <p className="text-xs text-warm-gray-light mt-2">
           simple payback
@@ -47,7 +52,7 @@ export function HeroMetrics({ financials }: Props) {
           IRR
         </p>
         <p className="font-serif text-3xl font-semibold text-positive tabular-nums">
-          {formatPercent(financials.irr)}
+          {formatPercent(animatedIRR)}
         </p>
         <p className="text-xs text-warm-gray-light mt-2">
           over system life
