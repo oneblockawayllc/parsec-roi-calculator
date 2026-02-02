@@ -9,6 +9,8 @@ import { SavingsChart } from '@/components/SavingsChart';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { InvestmentSummary } from '@/components/InvestmentSummary';
 import { StressTest } from '@/components/StressTest';
+import { PDFReport } from '@/components/PDFReport';
+import { pdf } from '@react-pdf/renderer';
 import { calculateAll } from '@/lib/calculations';
 import { DEFAULT_BASIC_INPUTS, DEFAULT_ADVANCED_INPUTS } from '@/lib/constants';
 import { BasicInputs as BasicInputsType, AllInputs } from '@/lib/types';
@@ -22,6 +24,23 @@ export default function Home() {
   }), [basicInputs]);
 
   const results = useMemo(() => calculateAll(inputs), [inputs]);
+
+  const handleExportPDF = async () => {
+    const blob = await pdf(
+      <PDFReport
+        inputs={inputs}
+        financials={results.financials}
+        savings={results.savings}
+      />
+    ).toBlob();
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `parsec-roi-analysis-${new Date().toISOString().split('T')[0]}.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
     <main className="min-h-screen">
@@ -110,7 +129,10 @@ export default function Home() {
             <p className="text-sm text-warm-gray">
               Estimates based on provided inputs. Actual results may vary.
             </p>
-            <button className="bg-burgundy hover:bg-burgundy-dark text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+            <button
+              onClick={handleExportPDF}
+              className="bg-burgundy hover:bg-burgundy-dark text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
+            >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
