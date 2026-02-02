@@ -59,6 +59,12 @@ export function calculateNPV(capex: number, annualBenefit: number, rate: number,
 }
 
 export function calculateIRR(capex: number, annualBenefit: number, years: number): number {
+  // Validate that a positive IRR exists (NPV at 0% must be positive)
+  const npvAtZero = calculateNPV(capex, annualBenefit, 0, years);
+  if (npvAtZero <= 0) {
+    return 0; // No positive IRR possible
+  }
+
   // Bisection method to find rate where NPV = 0
   let low = 0;
   let high = 200; // 200% max IRR
