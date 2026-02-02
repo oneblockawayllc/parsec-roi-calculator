@@ -8,6 +8,7 @@ import { HeroMetrics } from '@/components/HeroMetrics';
 import { SavingsChart } from '@/components/SavingsChart';
 import { ComparisonTable } from '@/components/ComparisonTable';
 import { InvestmentSummary } from '@/components/InvestmentSummary';
+import { StressTest } from '@/components/StressTest';
 import { calculateAll } from '@/lib/calculations';
 import { DEFAULT_BASIC_INPUTS, DEFAULT_ADVANCED_INPUTS } from '@/lib/constants';
 import { BasicInputs as BasicInputsType, AllInputs } from '@/lib/types';
@@ -56,6 +57,9 @@ export default function Home() {
           <div className="lg:col-span-2 space-y-6">
             {/* Hero Metrics */}
             <HeroMetrics financials={results.financials} />
+
+            {/* Stress Test */}
+            <StressTest financials={results.financials} inputs={inputs} />
 
             {/* Charts Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
