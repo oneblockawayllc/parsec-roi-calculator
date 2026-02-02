@@ -25,18 +25,18 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
+      <header className="bg-gradient-to-r from-burgundy to-burgundy-dark border-b-[3px] border-gold">
+        <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Parsec AirMixing ROI Calculator
+              <h1 className="font-serif text-2xl font-semibold text-white tracking-wide">
+                AirMixing ROI Calculator
               </h1>
-              <p className="mt-1 text-sm text-gray-500">
-                Calculate your potential savings with pneumatic cap management
+              <p className="mt-1 text-sm text-white/80">
+                Quantify your savings with pneumatic cap management
               </p>
             </div>
-            <div className="text-red-600 font-bold text-xl">
+            <div className="font-serif text-gold text-xl font-bold tracking-[0.15em]">
               PARSEC
             </div>
           </div>
