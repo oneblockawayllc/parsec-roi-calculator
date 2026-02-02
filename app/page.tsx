@@ -1,4 +1,4 @@
-// app/app/page.tsx
+// app/page.tsx
 
 'use client';
 
@@ -23,7 +23,7 @@ export default function Home() {
   const results = useMemo(() => calculateAll(inputs), [inputs]);
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen">
       {/* Header */}
       <header className="bg-gradient-to-r from-burgundy to-burgundy-dark border-b-[3px] border-gold">
         <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
@@ -43,11 +43,11 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column - Inputs */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 sticky top-8">
+            <div className="bg-white rounded-xl p-6 shadow-card border border-border-light sticky top-8">
               <BasicInputs inputs={basicInputs} onChange={setBasicInputs} />
             </div>
           </div>
@@ -73,28 +73,49 @@ export default function Home() {
               savings={results.savings}
             />
 
-            {/* Methodology Note */}
-            <div className="bg-gray-100 rounded-xl p-4 text-sm text-gray-600">
-              <p className="font-medium text-gray-700 mb-1">Methodology</p>
-              <p>
-                Calculations based on peer-reviewed research (Sustainability 2024,
-                doi:10.3390/su16114360) and verified case studies from Concha y Toro
-                and Olearia Vinicola Villese. Energy benchmarks: Traditional 0.44 kWh/hL,
-                AirMixing 0.23 kWh/hL. Labor benchmarks: Traditional 18.5 hrs/tank,
-                AirMixing 3 hrs/tank.
+            {/* Methodology Section */}
+            <div className="bg-cream-dark rounded-xl p-6 border border-border-light">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="w-6 h-6 rounded-full bg-burgundy text-white text-xs font-bold flex items-center justify-center">
+                  i
+                </span>
+                <h3 className="font-serif text-lg font-semibold text-charcoal">
+                  Methodology & Sources
+                </h3>
+              </div>
+              <p className="text-sm text-warm-gray leading-relaxed">
+                Calculations grounded in peer-reviewed research from <strong className="text-charcoal">Ferrara et al. (2024)</strong> published in <em>Sustainability</em>. Energy benchmarks derived from lifecycle analysis: Traditional pump-over consumes 0.44 kWh/hL versus 0.23 kWh/hL for AirMixing (48% reduction). Labor benchmarks from Concha y Toro case study: 18.5 hrs/tank reduced to 3 hrs/tank (84% reduction).
               </p>
+              <a
+                href="https://doi.org/10.3390/su16114360"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-burgundy hover:text-burgundy-dark text-sm font-medium mt-4 transition-colors"
+              >
+                View original research paper →
+              </a>
             </div>
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-gray-200 mt-12">
+      <footer className="bg-white border-t border-border-light mt-12">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <p className="text-sm text-gray-500 text-center">
-            Estimates based on provided inputs. Actual results may vary.
-            Contact Parsec for a detailed analysis.
-          </p>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-warm-gray">
+              Estimates based on provided inputs. Actual results may vary.
+            </p>
+            <button className="bg-burgundy hover:bg-burgundy-dark text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="12" y1="18" x2="12" y2="12" />
+                <line x1="9" y1="15" x2="15" y2="15" />
+              </svg>
+              Export PDF Report
+            </button>
+          </div>
         </div>
       </footer>
     </main>
