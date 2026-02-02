@@ -1,39 +1,257 @@
 @import "tailwindcss";
 
-/* Paper texture background */
-body {
-  background-color: #FAF8F5;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+/* The Ledger - Ultra Premium Dark Theme */
+:root {
+  /* Base */
+  --obsidian: #0A0A0B;
+  --obsidian-light: #141416;
+  --obsidian-lighter: #1C1C1F;
+  --ivory: #F5F3EF;
+  --ivory-dark: #E8E4DC;
+  --ivory-muted: #C4BFB3;
+  --gold: #C9A962;
+  --gold-light: #DFC88A;
+  --gold-dark: #A68B3D;
+  --sage: #4A6B5D;
+  --slate: #64676D;
+
+  /* Wine Terroir */
+  --burgundy: #722F37;
+  --merlot: #73343A;
+  --cabernet: #4C1C24;
+  --champagne: #F7E7CE;
+  --rose: #E8B4B8;
+
+  /* Financial Indicators */
+  --emerald: #3D8B6E;
+  --amber: #D4A03C;
+  --ruby: #A63D4A;
+  --platinum: #E5E4E2;
 }
 
-/* Luxury input styling */
+/* Base dark background with subtle grain */
+body {
+  background-color: var(--obsidian);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 169, 98, 0.04) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+  color: var(--ivory);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+/* Premium input styling - dark mode */
 input[type="number"] {
-  padding: 0.75rem 1rem;
-  font-size: 1rem;
-  border: 1px solid #E8E4DE;
-  border-radius: 0.5rem;
-  background-color: #FAF8F5;
-  color: #2D2D2D;
-  transition: all 200ms ease;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(201, 169, 98, 0.2);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(20, 20, 22, 0.8) 0%, rgba(10, 10, 11, 0.9) 100%);
+  color: var(--ivory);
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0;
+}
+
+input[type="number"]:hover {
+  border-color: rgba(201, 169, 98, 0.35);
+  background: linear-gradient(180deg, rgba(28, 28, 31, 0.9) 0%, rgba(20, 20, 22, 0.95) 100%);
 }
 
 input[type="number"]:focus {
   outline: none;
-  border-color: #722F37;
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.1);
+  border-color: var(--gold);
+  background: linear-gradient(180deg, rgba(28, 28, 31, 1) 0%, rgba(20, 20, 22, 1) 100%);
+  box-shadow:
+    0 0 0 3px rgba(201, 169, 98, 0.1),
+    0 0 20px rgba(201, 169, 98, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
-/* Smooth transitions for cards */
-.card-transition {
-  transition: transform 200ms ease, box-shadow 200ms ease;
+/* Hairline dividers */
+.divider-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 169, 98, 0.3) 50%, transparent 100%);
 }
 
-.card-transition:hover {
-  transform: translateY(-2px);
+/* Engraved text effect */
+.engraved {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.8), 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 
-/* Number animation helper */
+/* Gold shimmer effect */
+.gold-shimmer {
+  background: linear-gradient(
+    120deg,
+    var(--gold-dark) 0%,
+    var(--gold) 25%,
+    var(--gold-light) 50%,
+    var(--gold) 75%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 200% center; }
+  50% { background-position: 0% center; }
+}
+
+/* Luxury card base */
+.card-luxury {
+  background: linear-gradient(180deg,
+    rgba(28, 28, 31, 0.95) 0%,
+    rgba(20, 20, 22, 0.98) 100%
+  );
+  border: 1px solid rgba(201, 169, 98, 0.12);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 16px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.02);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-luxury:hover {
+  border-color: rgba(114, 47, 55, 0.35);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(114, 47, 55, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Semantic glow effects */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(61, 139, 110, 0.15);
+}
+
+.glow-amber {
+  box-shadow: 0 0 20px rgba(212, 160, 60, 0.15);
+}
+
+.glow-burgundy {
+  box-shadow: 0 0 20px rgba(114, 47, 55, 0.15);
+}
+
+.glow-champagne {
+  box-shadow: 0 0 20px rgba(247, 231, 206, 0.1);
+}
+
+/* Smooth number transitions */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 98, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 98, 0.35);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(201, 169, 98, 0.3);
+  color: var(--ivory);
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Focus visible for accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   BUTTON SYSTEM
+   ======================================== */
+
+/* Primary Button - Burgundy with proper button appearance */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  background: linear-gradient(180deg, var(--burgundy) 0%, var(--cabernet) 100%);
+  border: 1px solid var(--burgundy);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 4px 12px rgba(76, 28, 36, 0.4);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--merlot) 0%, var(--burgundy) 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 6px 20px rgba(76, 28, 36, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.1) inset,
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Secondary Button - Gold outline */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(201, 169, 98, 0.1);
+  box-shadow: 0 0 20px rgba(201, 169, 98, 0.15);
 }
