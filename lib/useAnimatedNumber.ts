@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 export function useAnimatedNumber(value: number, duration: number = 400): number {
   const [displayValue, setDisplayValue] = useState(value);
   const previousValue = useRef(value);
-  const animationRef = useRef<number>();
+  const animationRef = useRef<number | null>(null);
 
   useEffect(() => {
     const startValue = previousValue.current;
