@@ -1,4 +1,4 @@
-// app/components/ComparisonTable.tsx
+// components/ComparisonTable.tsx
 
 'use client';
 
@@ -28,10 +28,8 @@ export function ComparisonTable({ inputs, throughput, savings }: Props) {
 
   const traditionalEnergyCost = throughput.hlProcessed * baselineEnergy * inputs.electricityRate;
   const airMixingEnergyCost = throughput.hlProcessed * airMixingEnergy * inputs.electricityRate;
-
   const traditionalLaborHours = throughput.totalFerments * baselineLabor;
   const airMixingLaborHours = throughput.totalFerments * airMixingLabor;
-
   const traditionalPumpMaint = throughput.totalFerments * inputs.pumpHoursAvoided * inputs.pumpMaintenanceRate;
 
   const rows = [
@@ -43,9 +41,9 @@ export function ComparisonTable({ inputs, throughput, savings }: Props) {
     },
     {
       metric: 'Labor Hours / Harvest',
-      traditional: formatNumber(traditionalLaborHours) + ' hrs',
-      airMixing: formatNumber(airMixingLaborHours) + ' hrs',
-      savings: formatNumber(savings.labor.laborHoursSaved) + ' hrs',
+      traditional: `${formatNumber(traditionalLaborHours)} hrs`,
+      airMixing: `${formatNumber(airMixingLaborHours)} hrs`,
+      savings: `${formatNumber(savings.labor.laborHoursSaved)} hrs`,
     },
     {
       metric: 'Labor Cost / Harvest',
@@ -62,40 +60,47 @@ export function ComparisonTable({ inputs, throughput, savings }: Props) {
   ];
 
   return (
-    <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">Traditional vs AirMixing</h3>
+    <div className="bg-white rounded-xl p-6 shadow-card border border-border-light">
+      <div className="flex items-center justify-between pb-4 mb-4 border-b border-border-light">
+        <h3 className="font-serif text-lg font-semibold text-charcoal">
+          Traditional vs AirMixing
+        </h3>
+        <button className="text-sm text-burgundy hover:text-burgundy-dark transition-colors">
+          Customize benchmarks →
+        </button>
+      </div>
 
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
+        <table className="w-full">
           <thead>
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="text-left text-xs font-semibold uppercase tracking-wider text-warm-gray py-3 px-4">
                 Metric
               </th>
-              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="text-right text-xs font-semibold uppercase tracking-wider text-warm-gray py-3 px-4">
                 Traditional
               </th>
-              <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="text-right text-xs font-semibold uppercase tracking-wider text-warm-gray py-3 px-4">
                 AirMixing
               </th>
-              <th className="px-4 py-3 text-right text-xs font-medium text-green-600 uppercase tracking-wider">
+              <th className="text-right text-xs font-semibold uppercase tracking-wider text-positive py-3 px-4">
                 Savings
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
+          <tbody>
             {rows.map((row, index) => (
-              <tr key={index} className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
-                <td className="px-4 py-3 text-sm font-medium text-gray-900">
+              <tr key={index}>
+                <td className="py-4 px-4 text-sm font-medium text-charcoal border-t border-border-light">
                   {row.metric}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-500 text-right">
+                <td className="py-4 px-4 text-sm text-warm-gray text-right border-t border-border-light tabular-nums">
                   {row.traditional}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-500 text-right">
+                <td className="py-4 px-4 text-sm text-warm-gray text-right border-t border-border-light tabular-nums">
                   {row.airMixing}
                 </td>
-                <td className="px-4 py-3 text-sm font-medium text-green-600 text-right">
+                <td className="py-4 px-4 text-sm font-semibold text-positive text-right border-t border-border-light bg-positive-bg tabular-nums">
                   {row.savings}
                 </td>
               </tr>
