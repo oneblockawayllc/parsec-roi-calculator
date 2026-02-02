@@ -1,4 +1,4 @@
-// app/components/BasicInputs.tsx
+// components/BasicInputs.tsx
 
 'use client';
 
@@ -17,12 +17,19 @@ export function BasicInputs({ inputs, onChange }: Props) {
   };
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-xl font-semibold text-gray-900">Winery Profile</h2>
+    <div className="space-y-6">
+      <div className="flex items-center justify-between pb-4 border-b border-border-light">
+        <h2 className="font-serif text-xl font-semibold text-charcoal">
+          Winery Profile
+        </h2>
+        <button className="text-sm text-burgundy hover:text-burgundy-dark transition-colors">
+          Advanced Options ▾
+        </button>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="block text-sm font-medium text-warm-gray">
             Number of Tanks
           </label>
           <input
@@ -31,12 +38,12 @@ export function BasicInputs({ inputs, onChange }: Props) {
             onChange={(e) => handleChange('tankCount', e.target.value)}
             min={INPUT_VALIDATION.tankCount.min}
             max={INPUT_VALIDATION.tankCount.max}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
+            className="w-full"
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
+        <div className="space-y-1.5">
+          <label className="block text-sm font-medium text-warm-gray">
             Tank Capacity (hL)
           </label>
           <input
@@ -45,12 +52,14 @@ export function BasicInputs({ inputs, onChange }: Props) {
             onChange={(e) => handleChange('tankCapacity', e.target.value)}
             min={INPUT_VALIDATION.tankCapacity.min}
             max={INPUT_VALIDATION.tankCapacity.max}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
+            className="w-full"
           />
         </div>
+      </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-1.5">
+          <label className="block text-sm font-medium text-warm-gray">
             Fill Fraction
           </label>
           <input
@@ -60,13 +69,13 @@ export function BasicInputs({ inputs, onChange }: Props) {
             min={INPUT_VALIDATION.fillFraction.min}
             max={INPUT_VALIDATION.fillFraction.max}
             step={0.1}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
+            className="w-full"
           />
         </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Ferments per Tank per Harvest
+        <div className="space-y-1.5">
+          <label className="block text-sm font-medium text-warm-gray">
+            Ferments / Tank
           </label>
           <input
             type="number"
@@ -74,39 +83,41 @@ export function BasicInputs({ inputs, onChange }: Props) {
             onChange={(e) => handleChange('fermentsPerTank', e.target.value)}
             min={INPUT_VALIDATION.fermentsPerTank.min}
             max={INPUT_VALIDATION.fermentsPerTank.max}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
+            className="w-full"
           />
         </div>
+      </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            Electricity Rate ($/kWh)
-          </label>
-          <input
-            type="number"
-            value={inputs.electricityRate}
-            onChange={(e) => handleChange('electricityRate', e.target.value)}
-            min={INPUT_VALIDATION.electricityRate.min}
-            max={INPUT_VALIDATION.electricityRate.max}
-            step={0.01}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
-          />
-        </div>
+      <div className="space-y-1.5">
+        <label className="block text-sm font-medium text-warm-gray">
+          Electricity Rate ($/kWh)
+        </label>
+        <input
+          type="number"
+          value={inputs.electricityRate}
+          onChange={(e) => handleChange('electricityRate', e.target.value)}
+          min={INPUT_VALIDATION.electricityRate.min}
+          max={INPUT_VALIDATION.electricityRate.max}
+          step={0.01}
+          className="w-full"
+        />
+        <p className="text-xs text-warm-gray-light">US average: $0.12/kWh</p>
+      </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700">
-            CAPEX per Tank ($)
-          </label>
-          <input
-            type="number"
-            value={inputs.capexPerTank}
-            onChange={(e) => handleChange('capexPerTank', e.target.value)}
-            min={INPUT_VALIDATION.capexPerTank.min}
-            max={INPUT_VALIDATION.capexPerTank.max}
-            step={1000}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-red-500 focus:ring-red-500"
-          />
-        </div>
+      <div className="space-y-1.5">
+        <label className="block text-sm font-medium text-warm-gray">
+          CAPEX per Tank ($)
+        </label>
+        <input
+          type="number"
+          value={inputs.capexPerTank}
+          onChange={(e) => handleChange('capexPerTank', e.target.value)}
+          min={INPUT_VALIDATION.capexPerTank.min}
+          max={INPUT_VALIDATION.capexPerTank.max}
+          step={1000}
+          className="w-full"
+        />
+        <p className="text-xs text-warm-gray-light">Includes installation</p>
       </div>
     </div>
   );
